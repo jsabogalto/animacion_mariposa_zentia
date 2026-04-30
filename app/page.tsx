@@ -1,65 +1,102 @@
-import Image from "next/image";
+"use client";
+import React from "react";
+import { motion } from 'framer-motion';
+import Animationbutterfly from "@/components/Animationbutterfly";
+
+const AnimatedBox: React.FC = () => {
+
+  const flightVariants = {
+    loop: {
+
+      x: [
+        '0vw', '0vw', '0vw', '0vw',// Inicio
+        '3vw', '6vw', '9vw', '13vw', '17vw', '21vw', '25vw', '30vw', '35vw',
+        '40vw', '44vw', '48vw', '52vw', '55vw', '58vw', '60vw', '61vw', '62vw', '62vw', '62vw', // Ida (11-22)
+        '-62vw', '-62vw', '-62vw', '-61vw', '-58vw', '-54vw', '-50vw', '-45vw', '-40vw', '-35vw', 
+        '-30vw', '-25vw', '-20vw', '-15vw', '-11vw', '-8vw', '-5vw', '-3vw', '-1vw', '0vw' // Regreso (31-44)
+      ],
+
+      y: [
+        0, 0, 0, 0// Inicio
+        -5, -12, -20, -30, -40, -50, -60, -68, -75,
+        -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80,
+        -80, -80, -80, -78, -74, -68, -60, -52, -44, -36,
+        -28, -20, -14, -9, -5, -3, -1, -0.5, -0.2, 0
+      ],
+
+      rotate: [
+        0,
+        -2, -4, -7, -10, -12, -14, -15, -12, -8,
+        -4, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 2, 5, 8, 12, 15, 12, 10,
+        8, 6, 4, 3, 2, 1, 0.5, 0.2, 0.1, 0
+      ],
+
+      opacity: [
+        1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0,
+        0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 , 1
+      ],
+
+      transition: {
+        duration: 8,
+        ease: "linear",
+        times: Array.from({ length: 41 }, (_, i) => i * 0.025),
+        repeat: Infinity,
+      },
+    },
+  };
+
+  const subtleWobble = {
+    animate: {
+      rotate: [0, 5, -5, 0],
+      transition: {
+        duration: 2,
+        repeat: Infinity,
+        ease: "linear"
+      },
+    },
+  };
+  const butterflyFrames = [
+    '/mariposa1.png', '/mariposa2.png', '/mariposa3.png', '/mariposa4.png',
+    '/mariposa5.png', '/mariposa6.png', '/mariposa7.png', '/mariposa8.png',
+    '/mariposa9.png', '/mariposa10.png', '/mariposa11.png', '/mariposa12.png',
+    '/mariposa13.png', '/mariposa14.png'
+  ];
+  return (
+    <section className="fixed inset-0 flex-col items-center justify-center w-full h-full bg-gray-100 overflow-hidden">
+      <div className="relative w-full h-full flex items-center justify-center z-10">
+
+        <motion.div
+          variants={flightVariants}
+          animate="loop"
+          className="relative flex items-center justify-center"
+        >
+          <motion.div
+            className="w-24 h-24 flex items-center justify-center"
+            variants={subtleWobble}
+            animate="animate"
+            style={{ originX: 0.2, originY: 0.2 }}
+          >
+            <Animationbutterfly frames={butterflyFrames} speed={60} />
+          </motion.div>
+        </motion.div>
+
+      </div>
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 translate-y-09 z-0 pointer-events-none">
+        <img
+          src="/flower.png"
+          alt="Flower"
+          className="w-44 h-64 object-contain"
+        />
+      </div>
+    </section>
+  );
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="relative min-h-screen w-full bg-gray-100 overflow-hidden flex items-center justify-center">
+      <AnimatedBox />
+    </main>
   );
 }
